@@ -563,6 +563,8 @@ window.EGX_SEED = {
 window.EGX_TECH = {
  "asOf": "2026-11-30",
  "label": "إقفال الخميس 10 ديسمبر",
+ "sessionDate": "2026-12-10",
+ "approx": true,
  "rows": [
   {
    "sym": "ETEL",
@@ -790,12 +792,12 @@ window.EGX_TECH = {
   }
  ],
  "gold": {
-  "g24": 6845.75,
+  "g24": 6800.0,
   "silver": 84.0,
-  "g21buy": 5940.0,
-  "g21sell": 5990.0,
-  "g18buy": 5091.5,
-  "g18sell": 5134.25,
-  "updated": "10 ديسمبر 2026 - 9:09 م"
+  "g21buy": 5900.0,
+  "g21sell": 5950.0,
+  "g18buy": 5057.25,
+  "g18sell": 5100.0,
+  "updated": "10 ديسمبر 2026 - 11:58 م"
  }
 };
