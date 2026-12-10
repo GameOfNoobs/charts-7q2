@@ -36,6 +36,8 @@
     + '#egx-tech .t-chip.down{color:var(--red);border-color:rgb(248 113 113 / .35);background:rgb(248 113 113 / .1)}'
     + '#egx-tech .t-chip.flat{color:var(--ink2)}'
     + '#egx-tech .t-note{font-size:12px;line-height:19px;color:var(--ink2);margin:8px 0 0}'
+    + '#egx-tech .t-warn{font-size:12px;line-height:19px;color:#e7cf9a;background:rgb(216 183 106 / .09);'
+    + 'border:1px solid rgb(216 183 106 / .35);border-radius:10px;padding:8px 12px;margin:0 0 12px}'
     + '#egx-tech .t-gold{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}'
     + '@media(min-width:720px){#egx-tech .t-gold{grid-template-columns:repeat(4,1fr)}}'
     + '#egx-tech .t-cell{background:var(--muted);border:1px solid var(--hair);border-radius:12px;padding:10px 14px;'
@@ -57,6 +59,20 @@
   function cls(x) { return x > 0 ? 'up' : x < 0 ? 'down' : 'flat'; }
   function tone(v) { return v >= 60 ? 'var(--green)' : v >= 40 ? 'var(--amber)' : 'var(--red)'; }
   var STRUCT = { up: 'قمم صاعدة', down: 'قمم هابطة', flat: 'عرضي' };
+
+  var AR_MON = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+  function iso2date(iso) { var p = String(iso).split('-'); return new Date(Date.UTC(+p[0], +p[1] - 1, +p[2])); }
+  function arDate(iso) { var p = String(iso).split('-'); return (+p[2]) + ' ' + AR_MON[+p[1] - 1] + ' ' + p[0]; }
+  function shiftDay(iso, n) { var d = iso2date(iso); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); }
+  function arRange(a, b) {
+    var pa = a.split('-'), pb = b.split('-');
+    if (pa[0] === pb[0] && pa[1] === pb[1]) return (+pa[2]) + '–' + (+pb[2]) + ' ' + AR_MON[+pa[1] - 1];
+    return arDate(a) + ' – ' + arDate(b);
+  }
+  var asOfAr = T.asOf ? arDate(T.asOf) : '';
+  var missingAr = (T.asOf && T.sessionDate && T.sessionDate > T.asOf)
+    ? arRange(shiftDay(T.asOf, 1), shiftDay(T.sessionDate, -1))
+    : '';
 
   var rowsA = T.rows.map(function (r) {
     return '<tr>'
@@ -108,6 +124,10 @@
   wrap.innerHTML = ''
     + '<div class="t-wrap t-rise"><p class="t-lab">قراءة فنية</p>'
     + '<h2 class="t-head">قوة كل سهم في محفظتك من 100</h2>'
+    + (T.approx
+      ? '<p class="t-warn">الدرجة تقريبية — أرشيف الإقفالات المتاح بيخلص ' + asOfAr + '، فالمتوسطات محسوبة على إقفالات لحد التاريخ ده + إقفال النهاردة، من غير جلسات '
+        + missingAr + '. الملاحظة دي بتتشال لوحدها لما الجلسات الناقصة تتنزّل من البورصة.</p>'
+      : '')
     + '<div class="t-scroll"><table><thead><tr>'
     + '<th>السهم</th><th>الهيكل</th><th>القوة</th><th>اتجاه /30</th><th>زخم /30</th><th>نشاط /15</th><th>موقع /15</th><th>خصم تمدد</th>'
     + '</tr></thead><tbody>' + rowsA + '</tbody></table></div>'
